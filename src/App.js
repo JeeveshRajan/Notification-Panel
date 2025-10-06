@@ -1,25 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useContext } from "react";
+import { NotificationContext } from "../contexts/NotificationContext";
+import { Box, Button, VStack, HStack, Text } from "@chakra-ui/react";
 
-function App() {
+export const NotificationList = () => {
+  const { notifications, markAllAsRead, stopNotifications, addNotification } =
+    useContext(NotificationContext);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <Box p="4" maxW="400px" mx="auto">
+      <HStack mb="4" spacing="4">
+        <Button onClick={markAllAsRead} colorScheme="green">
+          Mark All as Read
+        </Button>
+        <Button onClick={stopNotifications} colorScheme="red">
+          Stop Notifications
+        </Button>
+        <Button
+          onClick={() => addNotification("Manual notification")}
+          colorScheme="blue"
         >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+          Add Notification
+        </Button>
+      </HStack>
 
-export default App;
+      <VStack spacing="2" align="stretch">
+        {notifications.length === 0 && <Text>No notifications yet</Text>}
+        {notifications.map((n) => (
+          <Box
+            key={n.id}
+            p="2"
+            bg={n.read ? "gray.100" : "yellow.100"}
+            borderRadius="md"
+          >
+            <Text fontWeight={n.read ? "normal" : "bold"}>{n.message}</Text>
+          </Box>
+        ))}
+      </VStack>
+    </Box>
+  );
+};
